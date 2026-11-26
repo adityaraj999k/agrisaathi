@@ -1,0 +1,14 @@
+node_modules/
+dist/
+client/dist/
+build/
+.env
+server/.env
+client/.env
+server/uploads/
+server/.local-db/
+*.log
+__pycache__/
+.venv/
+.pytest_cache/
+coverage/

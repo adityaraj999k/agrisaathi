@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Plus Jakarta Sans", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --color-soil-50: #f6f3ea;
+  --color-soil-100: #ede8d8;
+  --color-soil-200: #ddd5bd;
+  --color-forest-900: #0f3322;
+  --color-forest-800: #14452f;
+  --color-forest-700: #1b5e3f;
+  --color-forest-600: #257a52;
+  --color-harvest-500: #d98a1e;
+  --color-harvest-400: #f0ad42;
+  --color-harvest-100: #fdf3dc;
+  --color-clay-600: #c4542f;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f6f3ea;
+  color: #17281e;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle organic grain & glass utilities */
+.agri-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e4decb;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 24px -10px rgba(20, 69, 47, 0.08);
+}
+
+.agri-card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.agri-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #c8be9e;
+  box-shadow: 0 14px 30px -12px rgba(20, 69, 47, 0.15);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .agri-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+}
