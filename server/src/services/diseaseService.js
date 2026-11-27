@@ -21,7 +21,11 @@ export async function screenCropImage({ filePath, originalName, mimetype, cropHi
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), env.aiServiceTimeoutMs);
 
-    const response = await fetch(`${env.aiServiceUrl}/api/predict`, {
+    // Read bound service URL at request runtime (Vercel service bindings inject AI_SERVICE_URL at runtime)
+    const aiBaseUrl = process.env.AI_SERVICE_URL || env.aiServiceUrl;
+    const predictUrl = new URL('/api/predict', aiBaseUrl);
+
+    const response = await fetch(predictUrl, {
       method: 'POST',
       body: form,
       signal: controller.signal,

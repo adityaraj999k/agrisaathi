@@ -39,7 +39,7 @@ export async function checkDisease(req, res, next) {
       ownerId: req.user._id,
       plotId: plotId || null,
       cropHint,
-      imageRef: `/uploads/${req.file.filename}`,
+      imageRef: `/api/uploads/${req.file.filename}`,
       originalName: req.file.originalname,
       consentStored: true,
       predictions: result.predictions,
@@ -77,7 +77,7 @@ export async function deleteCheck(req, res, next) {
       throw new AppError('Access denied.', 403);
     }
 
-    if (check.imageRef && check.imageRef.startsWith('/uploads/')) {
+    if (check.imageRef && (check.imageRef.startsWith('/api/uploads/') || check.imageRef.startsWith('/uploads/'))) {
       const filename = path.basename(check.imageRef);
       fs.unlink(path.join(env.uploadDir, filename), () => {});
     }

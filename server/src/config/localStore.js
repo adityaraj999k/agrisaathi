@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import mongoose from 'mongoose';
@@ -6,7 +7,9 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const LOCAL_DB_DIR = path.resolve(__dirname, '../../.local-db');
+const LOCAL_DB_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'agrisaathi-local-db')
+  : path.resolve(__dirname, '../../.local-db');
 
 const memoryCollections = new Map();
 let localMode = false;

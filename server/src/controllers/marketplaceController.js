@@ -38,7 +38,7 @@ export async function listProduce(req, res, next) {
 export async function createListing(req, res, next) {
   try {
     const data = listingSchema.parse(req.body);
-    const images = (req.files || []).map((f) => `/uploads/${f.filename}`);
+    const images = (req.files || []).map((f) => `/api/uploads/${f.filename}`);
     const listing = await ProduceListing.create({
       ...data,
       availabilityDate: new Date(data.availabilityDate),

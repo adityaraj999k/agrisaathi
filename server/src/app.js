@@ -27,7 +27,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CLIENT_DIST_DIR = path.resolve(__dirname, '../../client/dist');
 
-export function createApp() {
+export function createApp({ beforeRoutes } = {}) {
   const app = express();
 
   app.use(
@@ -47,7 +47,19 @@ export function createApp() {
   app.use(cookieParser());
   app.use('/api', apiLimiter);
 
-  // Serve uploaded leaf/listing/equipment photos safely
+  if (beforeRoutes) {
+    app.use('/api', async (_req, _res, next) => {
+      try {
+        await beforeRoutes();
+        next();
+      } catch (err) {
+        next(err);
+      }
+    });
+  }
+
+  // Serve uploaded leaf/listing/equipment photos safely under /api/uploads (and /uploads for local compatibility)
+  app.use('/api/uploads', express.static(env.uploadDir));
   app.use('/uploads', express.static(env.uploadDir));
 
   app.get('/api/health', (_req, res) => {

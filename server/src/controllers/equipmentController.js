@@ -27,7 +27,7 @@ export async function listEquipment(req, res, next) {
 export async function createEquipment(req, res, next) {
   try {
     const data = equipmentSchema.parse(req.body);
-    const images = (req.files || []).map((f) => `/uploads/${f.filename}`);
+    const images = (req.files || []).map((f) => `/api/uploads/${f.filename}`);
     const item = await Equipment.create({
       ...data,
       ownerId: req.user._id,
