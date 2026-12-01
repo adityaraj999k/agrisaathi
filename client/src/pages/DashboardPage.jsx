@@ -11,6 +11,7 @@ import {
   Info,
   CloudOff,
   ArrowUpRight,
+  CheckCircle2,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -72,24 +73,18 @@ export default function DashboardPage() {
   const { counts, charts, alerts, recent, weatherNotice } = data;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       <PageHeader
         badge={`Role: ${t.roles[data.user.role] || data.user.role}`}
         title={t.dashboard.title}
         subtitle={t.dashboard.subtitle}
         actions={
           <>
-            <button
-              onClick={() => window.print()}
-              className="px-4 py-2.5 rounded-xl border border-[#cfc6ad] bg-white hover:bg-[#f1ece0] text-sm font-semibold text-[#17281e] inline-flex items-center gap-2 transition"
-            >
+            <button onClick={() => window.print()} className="btn-secondary">
               <Printer className="h-4 w-4" />
               <span>{t.common.printReport}</span>
             </button>
-            <button
-              onClick={handleExportJson}
-              className="px-4 py-2.5 rounded-xl bg-[#14452f] hover:bg-[#0f3322] text-white text-sm font-semibold inline-flex items-center gap-2 transition"
-            >
+            <button onClick={handleExportJson} className="btn-primary">
               <Download className="h-4 w-4" />
               <span>{t.common.exportJson}</span>
             </button>
@@ -133,10 +128,13 @@ export default function DashboardPage() {
 
       {/* Real Contextual Alerts + Weather Provider Transparency Notice */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 agri-card p-5 space-y-3">
-          <h2 className="font-display text-lg font-bold text-[#143322]">Contextual Farm & Trade Alerts</h2>
+        <div className="lg:col-span-2 agri-card p-6 space-y-3.5">
+          <h2 className="font-display text-lg font-bold text-[#113524]">Contextual Farm &amp; Trade Alerts</h2>
           {alerts.length === 0 ? (
-            <p className="text-sm text-[#566d5e]">All plots, orders, and rentals are up to date with no pending actions.</p>
+            <div className="rounded-xl bg-[#ebf6f0] border border-[#c3e5d2] px-4 py-3.5 flex items-center gap-3 text-sm text-[#17472f]">
+              <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#267349]" />
+              <span>All plots, orders, and rentals are up to date with no pending actions.</span>
+            </div>
           ) : (
             <div className="space-y-2.5">
               {alerts.map((al) => (
@@ -145,32 +143,32 @@ export default function DashboardPage() {
                   className={`rounded-xl px-4 py-3 flex items-start gap-3 text-sm border ${
                     al.severity === 'warning'
                       ? 'bg-amber-50 border-amber-200 text-amber-950'
-                      : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+                      : 'bg-[#ebf6f0] border-[#c3e5d2] text-[#113524]'
                   }`}
                 >
                   {al.severity === 'warning' ? (
                     <AlertTriangle className="h-4.5 w-4.5 shrink-0 mt-0.5 text-amber-600" />
                   ) : (
-                    <Info className="h-4.5 w-4.5 shrink-0 mt-0.5 text-emerald-700" />
+                    <Info className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#267349]" />
                   )}
-                  <span>{al.message}</span>
+                  <span className="leading-relaxed">{al.message}</span>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="agri-card p-5 bg-[#faf7ee] flex flex-col justify-between gap-3">
+        <div className="agri-card p-6 bg-gradient-to-br from-[#faf7ee] to-[#f4efe0] flex flex-col justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="h-10 w-10 rounded-xl bg-[#ede6d2] text-[#6d5524] flex items-center justify-center shrink-0">
               <CloudOff className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-base text-[#143322]">Weather & Live Mandi Feed</h3>
-              <p className="text-xs text-[#596d60] mt-1 leading-relaxed">{weatherNotice.message}</p>
+              <h3 className="font-display font-bold text-base text-[#113524]">Weather &amp; Live Mandi Feed</h3>
+              <p className="text-xs text-[#596d60] mt-1.5 leading-relaxed">{weatherNotice.message}</p>
             </div>
           </div>
-          <span className="inline-flex w-fit items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-200 text-stone-700">
+          <span className="badge-amber w-fit">
             External Feed: Not Connected (No Fabricated Data)
           </span>
         </div>
@@ -178,13 +176,13 @@ export default function DashboardPage() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="agri-card p-5">
+        <div className="agri-card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#143322]">Saved Plans: Cost vs Revenue vs Profit</h2>
+              <h2 className="font-display text-lg font-bold text-[#113524]">Saved Plans: Cost vs Revenue vs Profit</h2>
               <p className="text-xs text-[#5b7163]">Values in INR (₹) from saved optimization / recommendation plans</p>
             </div>
-            <Link to="/optimizer" className="no-print text-xs font-semibold text-[#14452f] inline-flex items-center gap-1 hover:underline">
+            <Link to="/optimizer" className="no-print text-xs font-bold text-[#17472f] inline-flex items-center gap-1 hover:underline">
               Optimize <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -194,7 +192,7 @@ export default function DashboardPage() {
               title="No saved crop plans yet"
               description="Run the Profit Optimizer to compare Greedy vs 0/1 Knapsack DP and save your first plan."
               action={
-                <Link to="/optimizer" className="px-4 py-2 rounded-xl bg-[#14452f] text-white text-xs font-semibold">
+                <Link to="/optimizer" className="btn-primary text-xs px-4 py-2">
                   Open Optimizer
                 </Link>
               }
@@ -209,7 +207,7 @@ export default function DashboardPage() {
                   <Tooltip formatter={(val) => `₹${Number(val).toLocaleString('en-IN')}`} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
                   <Bar dataKey="cost" name="Est. Cost" fill="#c4542f" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="revenue" name="Est. Revenue" fill="#1b5e3f" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="revenue" name="Est. Revenue" fill="#1e5c3b" radius={[6, 6, 0, 0]} />
                   <Bar dataKey="profit" name="Net Profit" fill="#d98a1e" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -217,13 +215,13 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="agri-card p-5">
+        <div className="agri-card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#143322]">Soil Nutrient History (N / P / K)</h2>
+              <h2 className="font-display text-lg font-bold text-[#113524]">Soil Nutrient History (N / P / K)</h2>
               <p className="text-xs text-[#5b7163]">Tracked across your saved soil test records (kg/ha)</p>
             </div>
-            <Link to="/soil-advisor" className="no-print text-xs font-semibold text-[#14452f] inline-flex items-center gap-1 hover:underline">
+            <Link to="/soil-advisor" className="no-print text-xs font-bold text-[#17472f] inline-flex items-center gap-1 hover:underline">
               Add Soil Test <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -233,7 +231,7 @@ export default function DashboardPage() {
               title="No soil test records yet"
               description="Log soil pH and N/P/K readings in the Soil & Fertilizer Advisor to track trends over time."
               action={
-                <Link to="/soil-advisor" className="px-4 py-2 rounded-xl bg-[#14452f] text-white text-xs font-semibold">
+                <Link to="/soil-advisor" className="btn-primary text-xs px-4 py-2">
                   Analyze Soil
                 </Link>
               }
@@ -247,7 +245,7 @@ export default function DashboardPage() {
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="N" name="Nitrogen (N)" stroke="#14452f" strokeWidth={2.5} dot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="N" name="Nitrogen (N)" stroke="#17472f" strokeWidth={2.5} dot={{ r: 4 }} />
                   <Line type="monotone" dataKey="P" name="Phosphorus (P)" stroke="#d98a1e" strokeWidth={2.5} dot={{ r: 4 }} />
                   <Line type="monotone" dataKey="K" name="Potassium (K)" stroke="#2c7fb8" strokeWidth={2.5} dot={{ r: 4 }} />
                 </LineChart>
@@ -259,16 +257,21 @@ export default function DashboardPage() {
 
       {/* Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="agri-card p-5 space-y-3">
-          <h2 className="font-display text-lg font-bold text-[#143322]">Recent Marketplace Orders</h2>
+        <div className="agri-card p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold text-[#113524]">Recent Marketplace Orders</h2>
+            <Link to="/marketplace" className="no-print text-xs font-bold text-[#17472f] hover:underline inline-flex items-center gap-1">
+              View all <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
           {recent.orders.length === 0 ? (
             <p className="text-sm text-[#5b7163]">No marketplace orders or enquiries yet.</p>
           ) : (
             <div className="divide-y divide-[#ece6d5]">
               {recent.orders.map((ord) => (
-                <div key={ord._id} className="py-2.5 flex items-center justify-between gap-3 text-sm">
+                <div key={ord._id} className="py-3 flex items-center justify-between gap-3 text-sm">
                   <div>
-                    <p className="font-semibold text-[#143322]">{ord.listingId?.crop || 'Produce Order'}</p>
+                    <p className="font-semibold text-[#113524]">{ord.listingId?.crop || 'Produce Order'}</p>
                     <p className="text-xs text-[#5b7163]">
                       {ord.quantity} {ord.listingId?.unit || ''} @ ₹{ord.offeredPricePerUnit}/{ord.listingId?.unit || 'unit'}
                     </p>
@@ -280,16 +283,21 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="agri-card p-5 space-y-3">
-          <h2 className="font-display text-lg font-bold text-[#143322]">Recent Equipment Rentals</h2>
+        <div className="agri-card p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold text-[#113524]">Recent Equipment Rentals</h2>
+            <Link to="/equipment" className="no-print text-xs font-bold text-[#17472f] hover:underline inline-flex items-center gap-1">
+              View all <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
           {recent.rentals.length === 0 ? (
             <p className="text-sm text-[#5b7163]">No machinery rental bookings yet.</p>
           ) : (
             <div className="divide-y divide-[#ece6d5]">
               {recent.rentals.map((ren) => (
-                <div key={ren._id} className="py-2.5 flex items-center justify-between gap-3 text-sm">
+                <div key={ren._id} className="py-3 flex items-center justify-between gap-3 text-sm">
                   <div>
-                    <p className="font-semibold text-[#143322]">{ren.equipmentId?.title || 'Equipment Booking'}</p>
+                    <p className="font-semibold text-[#113524]">{ren.equipmentId?.title || 'Equipment Booking'}</p>
                     <p className="text-xs text-[#5b7163]">
                       {new Date(ren.startDate).toLocaleDateString()} – {new Date(ren.endDate).toLocaleDateString()} • ₹
                       {ren.totalEstimatedCost?.toLocaleString('en-IN')}
